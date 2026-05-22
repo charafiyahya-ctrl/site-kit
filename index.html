@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit Materiaux — Matériaux Industriels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --steel: #1a1f2e;
+    --steel-mid: #252b3b;
+    --steel-light: #2f3750;
+    --accent: #e8a020;
+    --accent-light: #f5b83d;
+    --silver: #b0bec5;
+    --silver-light: #d0d9de;
+    --white: #f4f5f7;
+    --text-muted: #8a9bb0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--steel);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,31,46,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(232,160,32,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4rem; height: 70px;
+  }
+
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem; font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+  .logo span { color: var(--accent); }
+
+  nav ul {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  nav ul a {
+    text-decoration: none;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--silver-light);
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--steel) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 3px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent-light) !important; color: var(--steel) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(26,31,46,0.97) 40%, rgba(26,31,46,0.7) 100%),
+      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="%231a1f2e"/><line x1="0" y1="30" x2="60" y2="30" stroke="%23252b3b" stroke-width="0.5"/><line x1="30" y1="0" x2="30" y2="60" stroke="%23252b3b" stroke-width="0.5"/></svg>');
+  }
+
+  .hero-accent-line {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  }
+
+  .hero-content { position: relative; max-width: 720px; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,160,32,0.12);
+    border: 1px solid rgba(232,160,32,0.3);
+    color: var(--accent);
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  h1 em { color: var(--accent); font-style: normal; }
+
+  .hero-desc {
+    font-size: 1.1rem; font-weight: 300;
+    color: var(--silver-light);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--steel);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.9rem 2rem; border: none;
+    cursor: pointer; border-radius: 3px;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    border: 1px solid rgba(176,190,197,0.4);
+    cursor: pointer; border-radius: 3px;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--silver-light); color: var(--white); }
+
+  .hero-stats {
+    position: absolute; right: 4rem; bottom: 4rem;
+    display: flex; gap: 3rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem; font-weight: 800;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem; font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; text-transform: uppercase;
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; font-weight: 300;
+    color: var(--silver);
+    max-width: 540px; line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* PRODUITS */
+  #produits { background: var(--steel-mid); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 3rem;
+  }
+
+  .product-card {
+    background: var(--steel);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px;
+    padding: 1.5rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.25s, background 0.25s;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover { background: var(--steel-light); transform: translateY(-4px); }
+
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+    transform-origin: left;
+  }
+  .product-card:hover::before { transform: scaleX(1); }
+
+  /* Ajustement de la zone d'image pour un rendu 100% harmonieux */
+  .product-image-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 4px;
+    margin-bottom: 1.2rem;
+    background: rgba(0,0,0,0.2);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .product-icon {
+    width: 100%;
+    height: 200px;
+    background: rgba(232,160,32,0.05);
+    border: 1px dashed rgba(232,160,32,0.2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 3rem;
+  }
+
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.03em;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .product-desc {
+    font-size: 0.9rem; color: var(--silver);
+    line-height: 1.6;
+    flex-grow: 1;
+  }
+
+  .product-tag {
+    display: inline-block; margin-top: 1.2rem;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0, 180, 216, 0.1);
+    padding: 0.3rem 0.6rem; border-radius: 2px;
+    align-self: flex-start;
+  }
+
+  /* ABOUT */
+  #apropos { background: var(--steel); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    margin-top: 2rem;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-box {
+    background: var(--steel-mid);
+    border: 1px solid rgba(232,160,32,0.15);
+    padding: 2.5rem;
+    border-radius: 4px;
+  }
+
+  .about-box-accent {
+    width: 40px; height: 3px;
+    background: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-feature {
+    display: flex; gap: 1rem;
+    margin-bottom: 1.5rem; align-items: flex-start;
+  }
+  .about-feature:last-child { margin-bottom: 0; }
+
+  .feature-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0; margin-top: 7px;
+  }
+
+  .feature-title {
+    font-size: 0.95rem; font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .feature-desc {
+    font-size: 0.85rem; color: var(--silver);
+    line-height: 1.5;
+  }
+
+  .about-numbers {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .about-num-card {
+    background: rgba(232,160,32,0.06);
+    border: 1px solid rgba(232,160,32,0.15);
+    padding: 1.5rem; border-radius: 4px;
+    text-align: center;
+  }
+  .about-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.4rem; font-weight: 800;
+    color: var(--accent); line-height: 1;
+  }
+  .about-num-label {
+    font-size: 0.8rem; color: var(--silver);
+    margin-top: 4px; line-height: 1.4;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--steel-mid); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 2rem;
+  }
+
+  .contact-info { }
+
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+
+  .contact-ico {
+    width: 42px; height: 42px;
+    background: rgba(232,160,32,0.1);
+    border: 1px solid rgba(232,160,32,0.2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.2rem;
+  }
+
+  .contact-val {
+    font-size: 1rem; color: var(--white);
+  }
+
+  .contact-form { }
+
+  .form-row { margin-bottom: 1.2rem; }
+
+  .form-row label {
+    display: block;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--silver); margin-bottom: 0.4rem;
+  }
+
+  .form-row input,
+  .form-row textarea,
+  .form-row select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(176,190,197,0.2);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-row input:focus,
+  .form-row textarea:focus,
+  .form-row select:focus {
+    border-color: var(--accent);
+  }
+
+  .form-row textarea { resize: vertical; min-height: 120px; }
+
+  .form-row select option { background: var(--steel-mid); }
+
+  /* FOOTER */
+  footer {
+    background: #11151f;
+    padding: 3rem 4rem;
+    border-top: 1px solid rgba(232,160,32,0.15);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .footer-logo span { color: var(--accent); }
+
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.8rem; color: var(--text-muted);
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--silver-light); }
+
+  .footer-copy {
+    font-size: 0.8rem; color: var(--text-muted);
+  }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    nav ul { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 100px 1.5rem 6rem; }
+    .hero-stats { position: static; margin-top: 3rem; justify-content: center; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">KIT <span>MATERIAUX</span></div>
+  <ul>
+    <li><a href="#produits">Produits</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Demander un devis</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-accent-line"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Fournisseur industriel de confiance</div>
+    <h1>Matériaux<br><em>industriels</em><br>de qualité</h1>
+    <p class="hero-desc">
+      Tubes, profilés, raccords, panneaux isolants, grillages métalliques et bien plus. 
+      Kit Materiaux vous fournit les matériaux adaptés à vos chantiers et projets industriels.
+    </p>
+    <div class="hero-btns">
+      <a href="#produits" class="btn-primary">Voir nos produits</a>
+      <a href="#contact" class="btn-secondary">Demander un devis</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">1.8K</div>
+      <div class="stat-label">Abonnés Facebook</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Références produits</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Engagement qualité</div>
+    </div>
+  </div>
+</section>
+
+<section id="produits">
+  <div class="section-tag">Notre catalogue</div>
+  <h2 class="section-title">Nos produits industriels</h2>
+  <p class="section-sub">Une large gamme de matériaux métalliques et d'équipements pour répondre à tous vos besoins en construction et industrie.</p>
+
+  <div class="products-grid">
+    
+    <div class="product-card">
+      <div class="product-image-container">
+        <img src="https://scontent.faga1-2.fna.fbcdn.net/v/t39.30808-6/474198718_587100174245290_2401350987062479149_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=cc71e4&_nc_eui2=AeHk65bPb1OJkiq-mCGQYyKE5I_Ei2kt4pzkj8SLaS3inMJYZfIB2nYBefxK0OjYTyoTIOmJFhlNut683zDs-Cnp&_nc_ohc=znFhPMiySugQ7kNvwHHh-A4&_nc_oc=AdofBttvpo4rZZMa_PyGilkDlih9M9i3IgY909tmH6oibuJ_U0S397fIpY6v-SOxlbs&_nc_zt=23&_nc_ht=scontent.faga1-2.fna&_nc_gid=LhWzEkwHCQFO16GxUCRjog&_nc_ss=7a2a8&oh=00_Af6roNbWhH3i1FHfxHSvOvnShpKPVL9wxmpcBV3KI8Z94g&oe=6A142A36" alt="Gamme de tubes ronds, carrés, rectangulaires, cornières et fers plats" class="product-img">
+      </div>
+      <div class="product-name">Tubes & Profilés acier</div>
+      <p class="product-desc">Tubes ronds, carrés et rectangulaires en acier noir ou galvanisé. Disponibles en différentes sections et longueurs.</p>
+      <span class="product-tag">Acier · Galvanisé · Sur mesure</span>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image-container">
+        <img src="images/raccords-robinetterie.jpg" class="product-img">
+      </div>
+      <div class="product-name">Raccords & Robinetterie</div>
+      <p class="product-desc">Coudes, tés, réductions, brides industrielles et raccords laiton pour toutes installations de tuyauterie.</p>
+      <span class="product-tag">Laiton · Fonte · Inox</span>
+    </div>
+
+    <div class="product-card">
+      
+<div class="product-image-container">
+    <img src="images/griages-deployes.jpg" alt="Grillage métal déployé">
+  </div>
+
+      <div class="product-name">Grillage métal déployé</div>
+      <p class="product-desc">Grillages déployés en acier et inox pour clôtures, protections, planchers techniques et filtrations industrielles.</p>
+      <span class="product-tag">Acier · Inox · Standard</span>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image-container">
+        <img src="images/panneaux-sandwich.jpg" alt="Stock de panneaux isolants sandwich dans notre dépôt" class="product-img">
+      </div>
+      <div class="product-name">Panneaux isolants sandwich</div>
+      <p class="product-desc">Panneaux isolants haute performance pour toitures, cloisons et façades. Isolation thermique et phonique.</p>
+      <span class="product-tag">Polyuréthane · Épaisseurs</span>
+    </div>
+
+    <div class="product-card">
+      
+    <div class="product-image-container">
+    <img src="images/profiles-aluminium.jpg" class="product-img">
+  </div>  
+<div class="product-name">Profilés aluminium</div>
+      <p class="product-desc">Profilés aluminium standards et spéciaux pour menuiseries, structures légères et équipements industriels.</p>
+      <span class="product-tag">Aluminium · Anodisé · Brut</span>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image-container">
+        <img src="images/poutrelles-charpentes.jpg">
+      </div>
+      <div class="product-name">Poutrelles & Charpente</div>
+      <p class="product-desc">Profilés lourds en I et en H (IPN, IPE, HEA, HEB, HEM) pour la construction de structures métalliques robustes et de charpentes industrielles.</p>
+      <span class="product-tag">IPN · IPE · HEA · HEB</span>
+    </div>
+
+  </div>
+</section>
+
+<section id="apropos">
+  <div class="section-tag">Qui sommes-nous</div>
+  <h2 class="section-title">Votre partenaire<br>en matériaux industriels</h2>
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-box">
+        <div class="about-box-accent"></div>
+        <div class="about-feature">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-title">Large gamme de produits</div>
+            <p class="feature-desc">Tubes, raccords, grillages, panneaux isolants, profilés — tout ce qu'il vous faut en un seul endroit.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-title">Qualité vérifiée</div>
+            <p class="feature-desc">Chaque produit est sélectionné auprès de fournisseurs fiables pour garantir des performances industrielles optimales.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-title">Livraison & disponibilité</div>
+            <p class="feature-desc">Stock disponible pour une livraison rapide sur vos chantiers et projets partout au Maroc.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-title">Conseil professionnel</div>
+            <p class="feature-desc">Une équipe disponible pour vous aider à choisir les matériaux les plus adaptés à vos besoins spécifiques.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="section-sub" style="margin-bottom:2rem;">
+  Kit Materiaux est spécialisé dans la distribution de matériaux industriels et métalliques destinés aux professionnels et aux porteurs de projets à l'étranger avec des chantiers de construction au Maroc.
+</p>
+      <p style="color:var(--silver); font-size:0.95rem; line-height:1.8; margin-bottom:2rem;">
+        Nous importons et commercialisons une large gamme de produits : tubes acier, profilés aluminium, raccords industriels, panneaux isolants sandwich, grillages métalliques et systèmes de rideaux. Notre objectif est de vous offert des matériaux de qualité à des prix compétitifs, avec un service réactif et personnalisé.
+      </p>
+      <div class="about-numbers">
+        <div class="about-num-card">
+          <div class="about-num">50+</div>
+          <div class="about-num-label">Références en stock</div>
+        </div>
+        <div class="about-num-card">
+          <div class="about-num">7</div>
+          <div class="about-num-label">Familles de produits</div>
+        </div>
+        <div class="about-num-card">
+          <div class="about-num">1.8K</div>
+          <div class="about-num-label">Clients & abonnés</div>
+        </div>
+        <div class="about-num-card">
+          <div class="about-num">100%</div>
+          <div class="about-num-label">Engagement qualité</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag">Nous contacter</div>
+  <h2 class="section-title">Demandez votre devis</h2>
+  <p class="section-sub">Besoin d'un produit spécifique ? Contactez-nous pour obtenir une offre personnalisée rapidement.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-ico">📍</div>
+        <div>
+          <div class="contact-label">Adresse</div>
+          <div class="contact-val">24 rue Ibn Al Arabi, z.i. Agadir - Maroc</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">📞</div>
+        <div>
+          <div class="contact-label">Téléphone / Fixe</div>
+          <div class="contact-val">
+            05 28 23 91 96<br>
+            05 28 23 38 79
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">📠</div>
+        <div>
+          <div class="contact-label">Fax</div>
+          <div class="contact-val">05 28 23 91 97</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">🕐</div>
+        <div>
+          <div class="contact-label">Disponibilité</div>
+          <div class="contact-val">
+            Lun – Ven : 8h30 – 12h30 / 14h00 – 18h30<br>
+            Sam : 8h30 – 12h30
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" id="my-form" action="https://formspree.io/f/mjgzwvqg" method="POST">
+  
+  <div class="form-row">
+    <label>NOM COMPLET</label>
+    <input type="text" name="Nom Complet" placeholder="Votre nom" required>
+  </div>
+  
+  <div class="form-row">
+    <label>TÉLÉPHONE / WHATSAPP</label>
+    <input type="tel" name="Téléphone ou WhatsApp" placeholder="+212 6XX XXX XXX" required>
+  </div>
+  
+  <div class="form-row">
+  <label style="display: block; margin-bottom: 10px; font-weight: bold; color: var(--text-light);">PRODUITS SOUHAITÉS (plusieurs choix possibles)</label>
+  <div style="display: grid; grid-template-columns: 1fr; gap: 12px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 6px; width: 100%;">
+    <label style="display: flex; align-items: center; gap: 12px; color: var(--text-light); cursor: pointer;"><input type="checkbox" name="produit[]" value="Tubes & Profilés acier" style="width: 20px; height: 20px; min-width: 20px; margin: 0; cursor: pointer; appearance: checkbox; -webkit-appearance: checkbox;"> Tubes & Profilés acier</label>
+    <label style="display: flex; align-items: center; gap: 12px; color: var(--text-light); cursor: pointer;"><input type="checkbox" name="produit[]" value="Raccords & Robinetterie" style="width: 20px; height: 20px; min-width: 20px; margin: 0; cursor: pointer; appearance: checkbox; -webkit-appearance: checkbox;"> Raccords & Robinetterie</label>
+    <label style="display: flex; align-items: center; gap: 12px; color: var(--text-light); cursor: pointer;"><input type="checkbox" name="produit[]" value="Grillage métal déployé" style="width: 20px; height: 20px; min-width: 20px; margin: 0; cursor: pointer; appearance: checkbox; -webkit-appearance: checkbox;"> Grillage métal déployé</label>
+    <label style="display: flex; align-items: center; gap: 12px; color: var(--text-light); cursor: pointer;"><input type="checkbox" name="produit[]" value="Panneaux isolants sandwich" style="width: 20px; height: 20px; min-width: 20px; margin: 0; cursor: pointer; appearance: checkbox; -webkit-appearance: checkbox;"> Panneaux isolants sandwich</label>
+    <label style="display: flex; align-items: center; gap: 12px; color: var(--text-light); cursor: pointer;"><input type="checkbox" name="produit[]" value="Profilés aluminium" style="width: 20px; height: 20px; min-width: 20px; margin: 0; cursor: pointer; appearance: checkbox; -webkit-appearance: checkbox;"> Profilés aluminium</label>
+    <label style="display: flex; align-items: center; gap: 12px; color: var(--text-light); cursor: pointer;"><input type="checkbox" name="produit[]" value="Poutrelles & Charpente" style="width: 20px; height: 20px; min-width: 20px; margin: 0; cursor: pointer; appearance: checkbox; -webkit-appearance: checkbox;"> Poutrelles & Charpente</label>
+    <label style="display: flex; align-items: center; gap: 12px; color: var(--text-light); cursor: pointer;"><input type="checkbox" name="produit[]" value="Rideaux métalliques" style="width: 20px; height: 20px; min-width: 20px; margin: 0; cursor: pointer; appearance: checkbox; -webkit-appearance: checkbox;"> Rideaux métalliques</label>
+  </div>
+  
+  <div class="form-row">
+    <label>VOTRE DEMANDE</label>
+    <textarea name="Message / Détails de la demande" placeholder="Décrivez votre besoin (quantité, dimensions, utilisation...)" required></textarea>
+  </div>
+  
+  <button type="submit" id="submit-btn" class="btn-primary" style="width: 100%; margin-top: 15px;">ENVOYER LA DEMANDE</button>
+  
+  <div id="form-status" style="text-align: center; margin-top: 15px; font-weight: bold; display: none;"></div>
+
+  <div style="text-align: center; margin-top: 25px; border-top: 1px dashed #ccc; padding-top: 15px;">
+    <p style="font-size: 14px; color: #555; margin-bottom: 12px;">Vous avez un plan ou un schéma à nous envoyer ?</p>
+    <a href="https://wa.me/212662210709?text=Bonjour,%20je%20souhaite%20vous%20envoyer%20un%20plan%20pour%20une%20demande%20de%20devis." 
+       target="_blank" 
+       style="display: inline-block; background-color: #25D366; color: white; padding: 12px 25px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.15);">
+       💬 Envoyer mes plans via WhatsApp
+    </a>
+  </div>
+  
+</form>
+
+<script>
+  var form = document.getElementById("my-form");
+  
+  async function handleSubmit(event) {
+    event.preventDefault();
+    var status = document.getElementById("form-status");
+    var button = document.getElementById("submit-btn");
+    var data = new FormData(event.target);
+    
+    button.disabled = true;
+    button.innerText = "Envoi en cours...";
+    
+    fetch(event.target.action, {
+      method: form.method,
+      body: data,
+      headers: {
+          'Accept': 'application/json'
+      }
+    }).then(response => {
+      if (response.ok) {
+        status.style.color = "#28a745";
+        status.innerHTML = "✅ Merci ! Votre demande de devis a été envoyée avec succès.";
+        status.style.display = "block";
+        form.reset();
+        button.disabled = false;
+        button.innerText = "ENVOYER LA DEMANDE";
+      } else {
+        response.json().then(data => {
+          if (Object.hasOwn(data, 'errors')) {
+            status.innerHTML = data["errors"].map(error => error["message"]).join(", ");
+          } else {
+            status.innerHTML = "❌ Oups ! Il y a eu un problème lors de l'envoi.";
+          }
+        })
+      }
+    }).catch(error => {
+      status.style.color = "#dc3545";
+      status.innerHTML = "❌ Oups ! Impossible d'envoyer le formulaire.";
+      status.style.display = "block";
+      button.disabled = false;
+      button.innerText = "ENVOYER LA DEMANDE";
+    });
+  }
+  form.addEventListener("submit", handleSubmit)
+</script>
+  <div class="footer-logo">KIT <span>MATERIAUX</span></div>
+  <div class="footer-links">
+    <a href="#accueil">Accueil</a>
+    <a href="#produits">Produits</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.facebook.com/kit.materiaux" target="_blank">Facebook</a>
+  </div>
+  <div class="footer-copy">© 2026 Kit Materiaux · Tous droits réservés</div>
+</footer>
+
+</body>
+</html>
